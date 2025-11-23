@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enciclopedia Interactiva de Hardware y Redes</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Modal de Presentación Inicial -->
+<div id="modalPresentacion" class="modalPresentacion">
+  <div class="modalContenidoPresentacion">
+    <h1>Enciclopedia Interactiva de Hardware y Redes</h1>
+    <p>¡Bienvenido!</p>
+    <p><strong>Presentado por:</strong> Rafael Guerrero Núñez</p>
+    <p><strong>Asignatura:</strong> Hardware y Redes de Computadores</p>
+    <p><strong>Año:</strong> 2025</p>
+    <button id="cerrarPresentacion" class="boton primary">Cerrar</button>
+  </div>
+</div>
+
+<!-- HEADER / PORTADA -->
+<header>
+  <h1>Enciclopedia Interactiva de Hardware y Redes</h1>
+  <p>Explora y aprende sobre Hardware y Redes de Computadores</p>
+</header>
+
+<div class="contenedor">
+
+<!-- ========================================= -->
+<!-- SECCIÓN 1: Contenido de Hardware -->
+<!-- ========================================= -->
+<section class="contenedor" id="hardware">
+    <h2>Componentes de Hardware</h2>
+    <div class="grid">
+        <div class="apartado" data-key="cpu">CPU</div>
+        <div class="apartado" data-key="ram">Memoria RAM</div>
+        <div class="apartado" data-key="almacenamiento">Almacenamiento</div>
+        <div class="apartado" data-key="gpu">GPU</div>
+        <div class="apartado" data-key="placa">Placa Madre</div>
+        <div class="apartado" data-key="fuente">Fuente de Poder</div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- SECCIÓN 2: Contenido de Redes -->
+<!-- ========================================= -->
+<section class="contenedor" id="redes">
+    <h2>Redes y Protocolos</h2>
+    <div class="grid">
+        <div class="apartado" data-key="redes">Dispositivos de Red</div>
+        <div class="apartado" data-key="topologias">Topologías de Red</div>
+        <div class="apartado" data-key="protocolos">Protocolos</div>
+        <div class="apartado" data-key="seguridad">Seguridad Informática</div>
+        <div class="apartado" data-key="perifericos">Periféricos e I/O</div>
+    </div>
+  </section>
+  <!-- SECCIÓN 2: Información Detallada -->
+  <section id="informacionDetallada">
+    <h2>Información Detallada</h2>
+    <div class="recursos-grid">
+      <a href="#" class="recurso-item" data-topic="virtualizacion">Virtualización</a>
+      <a href="#" class="recurso-item" data-topic="cloud">Cloud Computing</a>
+      <a href="#" class="recurso-item" data-topic="ipv6">IPv6</a>
+      <a href="#" class="recurso-item" data-topic="iot">IoT</a>
+    </div>
+    <div id="detalle-recurso" class="detalle-recurso"></div>
+  </section>
+
+  <!-- SECCIÓN 3: Juegos Interactivos -->
+  <section id="juegos">
+    <h2>Juegos Interactivos</h2>
+
+    <!-- Juego 1 -->
+    <div class="juego-container" id="juego1">
+      <h3>Completa la palabra:</h3>
+      <p>El cerebro del computador es...</p>
+      <div class="juego-area">
+        <input type="text" id="juego1-input" placeholder="Escribe tu respuesta">
+        <button class="boton primary" onclick="checkGame(1)">Verificar</button>
+      </div>
+      <div id="juego1-resultado"></div>
+    </div>
+
+    <!-- Juego 2 -->
+    <div class="juego-container" id="juego2">
+      <h3>Ordena de más rápido a más lento:</h3>
+      <ul id="juego2-lista" class="sortable-list">
+        <li data-id="ssd">SSD</li>
+        <li data-id="ram">RAM</li>
+        <li data-id="hdd">HDD</li>
+      </ul>
+      <button class="boton primary" onclick="checkGame(2)">Verificar</button>
+      <div id="juego2-resultado"></div>
+    </div>
+
+    <!-- Juego 3 -->
+    <div class="juego-container" id="juego3">
+      <h3>Verdadero o Falso:</h3>
+      <p>Un firewall protege filtrando el tráfico de red.</p>
+      <button class="boton primary" onclick="checkGame(3,'true')">Verdadero</button>
+      <button class="boton primary" onclick="checkGame(3,'false')">Falso</button>
+      <div id="juego3-resultado"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: Videos -->
+  <section id="seccionVideos">
+  <h2>Videos de Aprendizaje</h2>
+  <div class="videos">
+    <iframe width="420" height="236" src="https://www.youtube.com/embed/O0E_Rv-r1e8" title="Hardware – Video" frameborder="0" allowfullscreen></iframe>
+    <iframe width="420" height="236" src="https://www.youtube.com/embed/szaoYQ-yZjc" title="Redes – Video" frameborder="0" allowfullscreen></iframe>
+  </div>
+</section>
+
+  <!-- SECCIÓN 5: Cuestionario -->
+  <section id="cuestionario">
+    <h2>Cuestionario Interactivo</h2>
+    <div id="inicio">
+      <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+      <button id="btnStart" class="boton primary">Iniciar Cuestionario</button>
+      <button id="btnPreview" class="boton secondary">Vista Previa</button>
+    </div>
+    <div id="areaPreguntas" style="display:none;"></div>
+    <div id="resultado" style="display:none;"></div>
+  </section>
+
+</div>
+
+<!-- BOTÓN CHAT -->
+<div id="botonChat">💬</div>
+<div id="chatVentana">
+  <div id="chat-header">
+    <div id="chat-avatar">🤖</div>
+    <span>Asistente Técnico</span>
+  </div>
+  <div id="chat-body"></div>
+  <div id="chat-actions">
+    <input type="text" id="chat-input" placeholder="Escribe tu mensaje...">
+    <button id="chat-send">Enviar</button>
+  </div>
+</div>
+
+<!-- MODAL GENERAL -->
+<div id="modal" class="modal">
+  <div class="modal-contenido">
+    <span class="close-btn" onclick="closeModal()">Cerrar</span>
+    <h2 id="modalTitulo"></h2>
+    <p id="modalTexto"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
